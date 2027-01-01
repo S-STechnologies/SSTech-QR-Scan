@@ -37,7 +37,7 @@ export async function downloadQrPng(scanUrl, assetId) {
 }
 
 /**
- * Generates a high-quality A4 portrait PDF with EXACTLY 5 labels per row,
+ * Generates a high-quality A4 portrait PDF with EXACTLY 4 labels per row,
  * matching the direct-print layout for both standard QR and RAM barcode labels.
  */
 export async function exportLabelsPdf(items, filename = 'SSTECHnologies-QR-Labels.pdf') {
@@ -53,13 +53,13 @@ export async function exportLabelsPdf(items, filename = 'SSTECHnologies-QR-Label
   const pageHeight = 297;
   const marginX = 6;
   const marginY = 6;
-  const gapX = 2.5;
-  const gapY = 2.5;
-  const cols = 5;
+  const gapX = 3;
+  const gapY = 3;
+  const cols = 4;
 
-  const cellWidth = (pageWidth - marginX * 2 - gapX * (cols - 1)) / cols; // ~37.6mm
-  const cellHeight = 45; // crisp, readable label height
-  const ramCellHeight = 26; // compact RAM barcode label height
+  const cellWidth = (pageWidth - marginX * 2 - gapX * (cols - 1)) / cols; // ~47.25mm
+  const cellHeight = 50; // crisp, readable label height
+  const ramCellHeight = 29; // compact RAM barcode label height
 
   const allRam = items.every((it) => it.category === 'RAM');
   const rowHeight = allRam ? ramCellHeight : cellHeight;
@@ -105,9 +105,9 @@ export async function exportLabelsPdf(items, filename = 'SSTECHnologies-QR-Label
       doc.text('RAM', x + cellWidth / 2, y + 7.2, { align: 'center' });
 
       const bcUrl = generateBarcodeDataUrl(item.asset_id);
-      const bcW = cellWidth - 4;
-      const bcH = 10.5;
-      doc.addImage(bcUrl, 'PNG', x + 2, y + 8.5, bcW, bcH, undefined, 'FAST');
+      const bcW = cellWidth - 5;
+      const bcH = 12;
+      doc.addImage(bcUrl, 'PNG', x + 2.5, y + 8.8, bcW, bcH, undefined, 'FAST');
 
       doc.setFont('courier', 'bold');
       doc.setFontSize(6.2);
@@ -129,7 +129,7 @@ export async function exportLabelsPdf(items, filename = 'SSTECHnologies-QR-Label
 
       if (item.scan_url) {
         const qrUrl = await generateQrDataUrl(item.scan_url, 400);
-        const qrSize = 26;
+        const qrSize = 30;
         const qrX = x + (cellWidth - qrSize) / 2;
         const qrY = y + 7.5;
         doc.addImage(qrUrl, 'PNG', qrX, qrY, qrSize, qrSize, undefined, 'FAST');
@@ -137,10 +137,10 @@ export async function exportLabelsPdf(items, filename = 'SSTECHnologies-QR-Label
 
       const productName = `${item.brand_name || ''} ${item.model_name || ''}`.trim() || item.asset_id;
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(5.8);
+      doc.setFontSize(6.5);
       doc.setTextColor(17, 24, 39);
-      const wrapped = doc.splitTextToSize(productName, cellWidth - 3.5).slice(0, 2);
-      doc.text(wrapped, x + cellWidth / 2, y + 37.2, { align: 'center' });
+      const wrapped = doc.splitTextToSize(productName, cellWidth - 4).slice(0, 2);
+      doc.text(wrapped, x + cellWidth / 2, y + 41.5, { align: 'center' });
     }
 
     x += cellWidth + gapX;
@@ -183,7 +183,7 @@ export function RamBarcodeLabel({ item, compact = false }) {
       <div className={`mt-0.5 rounded bg-gray-900 px-1.5 py-px font-bold tracking-widest text-white uppercase ${compact ? 'text-[7px]' : 'text-[8px]'}`}>
         RAM
       </div>
-      <div className={`my-1.5 flex w-full items-center justify-center bg-white ${compact ? 'h-8' : 'h-11'}`}>
+      <div className={`my-1.5 flex w-full items-center justify-center bg-white ${compact ? 'h-9' : 'h-12'}`}>
         {barcodeUrl ? (
           <img
             src={barcodeUrl}
@@ -228,7 +228,7 @@ export function QrLabel({ item, size = 'md' }) {
     return <RamBarcodeLabel item={item} compact={size === 'print'} />;
   }
 
-  const imgClass = size === 'print' ? 'h-20 w-20' : size === 'sm' ? 'h-24 w-24' : 'h-32 w-32';
+  const imgClass = size === 'print' ? 'h-[92px] w-[92px]' : size === 'sm' ? 'h-[110px] w-[110px]' : 'h-36 w-36';
   const productName = `${item.brand_name || ''} ${item.model_name || ''}`.trim();
 
   return (

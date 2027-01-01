@@ -66,8 +66,8 @@
   }
   .print-grid {
     display: grid !important;
-    grid-template-columns: repeat(5, 1fr) !important;
-    gap: 2.5mm !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 3mm !important;
     width: 100% !important;
   }
   .qr-sticker {

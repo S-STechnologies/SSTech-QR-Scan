@@ -76,7 +76,7 @@ export default function PrintQrPage() {
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-gray-900">Print QR</h1>
             <p className="text-sm text-gray-500">
-              Select products to print 5 labels per row or download a matching PDF.
+              Select products to print 4 labels per row or download a matching PDF.
             </p>
           </div>
 
@@ -209,7 +209,7 @@ export default function PrintQrPage() {
             No items match your filters.
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {items.map((item) => {
               const checked = selectedIds.includes(item.id);
               return (
@@ -244,7 +244,7 @@ export default function PrintQrPage() {
         )}
       </div>
 
-      {/* Print-Only Sheet: EXACTLY 5 labels per row */}
+      {/* Print-Only Sheet: EXACTLY 4 labels per row */}
       <div className="print-area hidden print:block">
         <div className="print-grid">
           {selectedItems.map((item) => (
