@@ -27,11 +27,17 @@ export async function downloadQrPng(_scanUrl, assetId) {
 }
 
 /**
- * Generates a high-quality A4 portrait PDF with EXACTLY 4 barcode labels per row,
- * matching the direct-print layout for both standard items and RAM labels.
+ * Generates a high-quality A4 portrait PDF with the selected number of barcode
+ * labels per row, matching the direct-print layout for both standard and RAM labels.
  */
-export async function exportLabelsPdf(items, filename = 'SSTECHNOLOGIES-Barcodes.pdf') {
+export async function exportLabelsPdf(
+  items,
+  filename = 'SSTECHNOLOGIES-Barcodes.pdf',
+  labelsPerRow = 4
+) {
   if (!items || items.length === 0) return;
+
+  const cols = Math.max(1, Math.min(6, Number(labelsPerRow) || 4));
 
   const doc = new jsPDF({
     orientation: 'portrait',
@@ -43,13 +49,12 @@ export async function exportLabelsPdf(items, filename = 'SSTECHNOLOGIES-Barcodes
   const pageHeight = 297;
   const marginX = 6;
   const marginY = 6;
-  const gapX = 3;
+  const gapX = cols >= 5 ? 2.5 : 3;
   const gapY = 3;
-  const cols = 4;
 
-  const cellWidth = (pageWidth - marginX * 2 - gapX * (cols - 1)) / cols; // ~47.25mm
-  const cellHeight = 32; // compact, crisp barcode label height
-  const ramCellHeight = 29; // compact RAM barcode label height
+  const cellWidth = (pageWidth - marginX * 2 - gapX * (cols - 1)) / cols;
+  const cellHeight = cols <= 2 ? 40 : cols === 3 ? 36 : cols === 4 ? 32 : 28;
+  const ramCellHeight = cols <= 2 ? 36 : cols === 3 ? 32 : 29;
 
   const allRam = items.every((it) => it.category === 'RAM');
   const rowHeight = allRam ? ramCellHeight : cellHeight;
