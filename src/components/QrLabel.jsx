@@ -98,7 +98,7 @@ export async function exportLabelsPdf(items, filename = 'SSTECHnologies-QR-Label
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(6.5);
       doc.setTextColor(0, 0, 0);
-      doc.text('SSTECHnologies', x + cellWidth / 2, y + 4.2, { align: 'center' });
+      doc.text('SSTECHNOLOGIES', x + cellWidth / 2, y + 4.2, { align: 'center' });
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(5.8);
@@ -114,13 +114,13 @@ export async function exportLabelsPdf(items, filename = 'SSTECHnologies-QR-Label
       doc.text(item.asset_id, x + cellWidth / 2, y + currentHeight - 2.6, { align: 'center' });
     } else {
       // Standard QR Label:
-      // 1. SSTECHnologies
+      // 1. SSTECHNOLOGIES
       // 2. QR Code
       // 3. Product Name
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(6.8);
       doc.setTextColor(0, 0, 0);
-      doc.text('SSTECHnologies', x + cellWidth / 2, y + 4.6, { align: 'center' });
+      doc.text('SSTECHNOLOGIES', x + cellWidth / 2, y + 4.6, { align: 'center' });
 
       // Divider line
       doc.setDrawColor(229, 231, 235);
@@ -178,7 +178,7 @@ export function RamBarcodeLabel({ item, compact = false }) {
       }`}
     >
       <div className={`font-bold tracking-tight text-gray-900 ${compact ? 'text-[9px]' : 'text-[10px]'}`}>
-        SSTECHnologies
+        SSTECHNOLOGIES
       </div>
       <div className={`mt-0.5 rounded bg-gray-900 px-1.5 py-px font-bold tracking-widest text-white uppercase ${compact ? 'text-[7px]' : 'text-[8px]'}`}>
         RAM
@@ -242,7 +242,7 @@ export function QrLabel({ item, size = 'md' }) {
           size === 'print' ? 'text-[9px]' : 'text-[11px]'
         }`}
       >
-        SSTECHnologies
+        SSTECHNOLOGIES
       </div>
       <div
         className={`mb-1.5 flex items-center justify-center bg-white p-1 ${imgClass}`}

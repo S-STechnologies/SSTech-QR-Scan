@@ -39,7 +39,7 @@ export default function LoginPage() {
         <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-pink-400 to-pink-600 text-white shadow-[0_8px_24px_rgba(236,72,153,0.32)]">
           <QrCode className="h-7 w-7" />
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900">SSTECHnologies</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900">SSTECHNOLOGIES</h1>
         <p className="mt-1 text-sm text-gray-500">Inventory &amp; QR Code Management</p>
       </div>
 

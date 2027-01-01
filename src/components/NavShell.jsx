@@ -29,7 +29,7 @@ export default function NavShell() {
             </div>
             <div>
               <span className="block text-sm font-bold tracking-tight text-gray-900">
-                SSTECHnologies
+                SSTECHNOLOGIES
               </span>
               <span className="block text-[10px] font-medium text-pink-600/90">
                 Inventory &amp; QR System
