@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LogOut, QrCode } from 'lucide-react';
+import { LogOut, PlusCircle, Printer, QrCode, ScanLine } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function NavShell() {
@@ -13,24 +13,31 @@ export default function NavShell() {
   };
 
   const navClass = ({ isActive }) =>
-    `rounded-lg px-3 py-1.5 text-sm font-medium transition whitespace-nowrap ${
+    `inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-sm font-medium transition duration-200 whitespace-nowrap ${
       isActive
-        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+        ? 'bg-pink-500 text-white shadow-[0_4px_12px_rgba(236,72,153,0.28)]'
+        : 'text-gray-700 hover:bg-pink-100/70 hover:text-pink-700'
     }`;
 
   return (
-    <div className="min-h-screen bg-[#f5f5f7] text-slate-900 dark:bg-[#0b0d11] dark:text-slate-100">
-      <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-[#0b0d11]/85">
+    <div className="min-h-screen text-gray-900">
+      <header className="no-print sticky top-0 z-40 border-b border-white/80 bg-white/60 shadow-[0_4px_24px_rgba(219,39,119,0.05)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900">
-              <QrCode className="h-4 w-4" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-400 to-pink-600 text-white shadow-[0_4px_12px_rgba(236,72,153,0.3)]">
+              <QrCode className="h-4.5 w-4.5" />
             </div>
-            <span className="text-sm font-semibold tracking-tight">S.S. Technologies</span>
+            <div>
+              <span className="block text-sm font-bold tracking-tight text-gray-900">
+                SSTECHnologies
+              </span>
+              <span className="block text-[10px] font-medium text-pink-600/90">
+                Inventory &amp; QR System
+              </span>
+            </div>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-1">
+          <nav className="flex flex-wrap items-center gap-1.5">
             {!isAdmin && (
               <NavLink to="/login" className={navClass}>
                 Login
@@ -39,20 +46,23 @@ export default function NavShell() {
             {isAdmin && (
               <>
                 <NavLink to="/items" className={navClass}>
-                  Item Management
+                  <PlusCircle className="h-3.5 w-3.5" />
+                  <span>Add Item</span>
                 </NavLink>
                 <NavLink to="/print-qr" className={navClass}>
-                  Print QR
+                  <Printer className="h-3.5 w-3.5" />
+                  <span>Print QR</span>
                 </NavLink>
               </>
             )}
             <NavLink to="/scan" className={navClass}>
-              Scan Product
+              <ScanLine className="h-3.5 w-3.5" />
+              <span>Scan QR</span>
             </NavLink>
             {isAdmin && (
               <button
                 onClick={handleLogout}
-                className="ml-2 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-red-50 hover:text-red-600 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                className="ml-1 inline-flex items-center gap-1.5 rounded-2xl border border-pink-200/80 bg-white/75 px-3.5 py-2 text-sm font-medium text-gray-700 transition duration-200 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Logout</span>
@@ -68,4 +78,3 @@ export default function NavShell() {
     </div>
   );
 }
-

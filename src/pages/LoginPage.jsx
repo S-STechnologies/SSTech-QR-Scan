@@ -36,21 +36,21 @@ export default function LoginPage() {
   return (
     <div className="mx-auto flex min-h-[75vh] max-w-md flex-col justify-center">
       <div className="mb-8 text-center">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900">
-          <QrCode className="h-6 w-6" />
+        <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-pink-400 to-pink-600 text-white shadow-[0_8px_24px_rgba(236,72,153,0.32)]">
+          <QrCode className="h-7 w-7" />
         </div>
-        <h1 className="text-xl font-semibold tracking-tight">S.S. Technologies</h1>
-        <p className="mt-1 text-sm text-slate-500">Device Inventory &amp; QR Management</p>
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900">SSTECHnologies</h1>
+        <p className="mt-1 text-sm text-gray-500">Inventory &amp; QR Code Management</p>
       </div>
 
       <div className="sst-card p-6 sm:p-8">
-        <div className="mb-5 flex items-center gap-2 text-sm font-semibold">
-          <Lock className="h-4 w-4 text-slate-500" />
-          <span>Admin Login</span>
+        <div className="mb-5 flex items-center gap-2 text-sm font-semibold text-gray-800">
+          <Lock className="h-4 w-4 text-pink-500" />
+          <span>Admin Sign In</span>
         </div>
 
         {error && (
-          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300">
+          <div className="mb-4 rounded-2xl border border-red-200 bg-red-50/90 px-4 py-2.5 text-xs font-medium text-red-700">
             {error}
           </div>
         )}
@@ -65,7 +65,7 @@ export default function LoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="sst-input"
-              placeholder="Enter admin username"
+              placeholder="Enter username"
             />
           </div>
 
@@ -85,7 +85,7 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2.5 top-2 rounded p-0.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="absolute right-3 top-2.5 rounded-lg p-0.5 text-gray-400 transition hover:text-pink-600"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -93,15 +93,14 @@ export default function LoginPage() {
           </div>
 
           <button type="submit" disabled={loading} className="sst-btn-primary w-full py-2.5">
-            {loading ? 'Signing in...' : 'Login'}
+            {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-        <p className="mt-5 text-center text-[11px] text-slate-400">
-        Default admin: <span className="font-mono">SSTECH</span> /{' '}
-          <span className="font-mono">SSTECH@</span>
+        <p className="mt-5 text-center text-[11px] text-gray-500">
+          Login: <span className="font-mono font-semibold text-pink-600">SSTech</span> /{' '}
+          <span className="font-mono font-semibold text-pink-600">SSTECH</span>
         </p>
       </div>
     </div>
   );
 }
-

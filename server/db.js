@@ -37,6 +37,7 @@ export function initDatabase() {
       purchase_price REAL,
       purchase_date TEXT,
       delivery_date TEXT,
+      warranty_period TEXT DEFAULT '',
       warranty_start_date TEXT,
       warranty_end_date TEXT,
       delivery_address TEXT DEFAULT '',
@@ -77,10 +78,13 @@ export function initDatabase() {
     .prepare('SELECT id FROM users WHERE username = ?')
     .get(DEFAULT_ADMIN_USERNAME);
 
-  // Additive migration for existing databases
+  // Additive migrations for existing databases
   const cols = db.prepare('PRAGMA table_info(inventory_items)').all().map((c) => c.name);
   if (!cols.includes('condition')) {
     db.exec("ALTER TABLE inventory_items ADD COLUMN condition TEXT NOT NULL DEFAULT 'New'");
+  }
+  if (!cols.includes('warranty_period')) {
+    db.exec("ALTER TABLE inventory_items ADD COLUMN warranty_period TEXT DEFAULT ''");
   }
 
   if (!existingAdmin) {
@@ -88,7 +92,7 @@ export function initDatabase() {
       'INSERT INTO users (username, name, password_hash, role) VALUES (?, ?, ?, ?)'
     ).run(
       DEFAULT_ADMIN_USERNAME,
-      'S.S. Technologies Admin',
+      'SSTECHnologies Admin',
       hashPassword(DEFAULT_ADMIN_PASSWORD),
       'admin'
     );

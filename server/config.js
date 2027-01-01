@@ -30,6 +30,6 @@ function loadOrCreateSecret() {
 export const PORT = Number(process.env.PORT) || 5000;
 export const APP_SECRET = loadOrCreateSecret();
 export const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL || '';
-export const DEFAULT_ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
-export const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@SST2026';
+export const DEFAULT_ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'SSTech';
+export const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'SSTECH';
 

@@ -1,47 +1,55 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @layer base {
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(251, 207, 232, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 90% 15%, rgba(249, 168, 212, 0.35) 0%, transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(252, 231, 243, 0.7) 0%, transparent 55%),
+      #fdf6f9;
+    background-attachment: fixed;
+    color: #1f2937;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
 .sst-input {
-  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-slate-400;
+  @apply w-full rounded-2xl border border-pink-200/80 bg-white/75 px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 shadow-[0_1px_2px_rgba(236,72,153,0.04)] backdrop-blur-md transition duration-200 focus:border-pink-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-pink-200/45;
 }
 
 .sst-label {
-  @apply mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-300;
+  @apply mb-1.5 block text-xs font-semibold tracking-wide text-gray-700;
 }
 
 .sst-card {
-  @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-slate-800 dark:bg-[#131720];
+  @apply rounded-3xl border border-white/80 bg-white/65 shadow-[0_8px_32px_rgba(219,39,119,0.06)] backdrop-blur-xl transition-all duration-200;
 }
 
 .sst-btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100;
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-pink-500 to-pink-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(236,72,153,0.28)] transition duration-200 hover:from-pink-600 hover:to-pink-700 hover:shadow-[0_6px_18px_rgba(236,72,153,0.35)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .sst-btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-pink-200/80 bg-white/75 px-4 py-2.5 text-sm font-medium text-gray-700 shadow-xs backdrop-blur-md transition duration-200 hover:border-pink-300 hover:bg-white hover:text-gray-900 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 .sst-btn-danger {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-red-500 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(239,68,68,0.24)] transition duration-200 hover:bg-red-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 @media print {
   @page {
-    size: A4;
-    margin: 10mm;
+    size: A4 portrait;
+    margin: 6mm;
   }
   body {
     background: #ffffff !important;
     color: #000000 !important;
     margin: 0 !important;
     padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   .no-print {
     display: none !important;
@@ -54,19 +62,27 @@
     border: none !important;
     box-shadow: none !important;
     background: #ffffff !important;
+    backdrop-filter: none !important;
   }
   .print-grid {
     display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 6mm !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 2.5mm !important;
+    width: 100% !important;
   }
   .qr-sticker {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
-    border: 1px dashed #94a3b8 !important;
+    border: 0.6pt dashed #9ca3af !important;
+    border-radius: 3px !important;
     box-shadow: none !important;
     background: #ffffff !important;
     color: #000000 !important;
+    padding: 2.5mm 2mm !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .qr-sticker img {
+    image-rendering: pixelated !important;
   }
 }
-
