@@ -1,7 +1,8 @@
 import React from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LogOut, PlusCircle, Printer, QrCode, ScanLine } from 'lucide-react';
+import { LogOut, PlusCircle, Printer, ScanLine } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import companyLogo from '../assets/company-logo.png';
 
 export default function NavShell() {
   const { isAdmin, logout } = useAuth();
@@ -13,20 +14,18 @@ export default function NavShell() {
   };
 
   const navClass = ({ isActive }) =>
-    `inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-sm font-medium transition duration-200 whitespace-nowrap ${
+    `nav-link inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-sm font-medium transition duration-200 whitespace-nowrap ${
       isActive
-        ? 'bg-pink-500 text-white shadow-[0_4px_12px_rgba(236,72,153,0.28)]'
+        ? 'bg-white/90 text-[#001b3d] shadow-[0_4px_12px_rgba(0,27,61,0.14)]'
         : 'text-gray-700 hover:bg-pink-100/70 hover:text-pink-700'
     }`;
 
   return (
     <div className="min-h-screen text-gray-900">
-      <header className="no-print sticky top-0 z-40 border-b border-white/80 bg-white/60 shadow-[0_4px_24px_rgba(219,39,119,0.05)] backdrop-blur-xl">
+      <header className="topbar no-print sticky top-0 z-40 border-b border-white/80 bg-white/60 shadow-[0_4px_24px_rgba(0,27,61,0.08)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-400 to-pink-600 text-white shadow-[0_4px_12px_rgba(236,72,153,0.3)]">
-              <QrCode className="h-4.5 w-4.5" />
-            </div>
+            <img src={companyLogo} alt="S S Technologies" className="h-[46px] w-[55px] object-contain" />
             <div>
               <span className="block text-sm font-bold tracking-tight text-gray-900">
                 SSTECHNOLOGIES
@@ -72,7 +71,7 @@ export default function NavShell() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+      <main className="glass-page-in mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         <Outlet />
       </main>
     </div>

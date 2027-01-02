@@ -144,38 +144,6 @@ export default function PrintQrPage() {
 
             <div className="border-t border-pink-100" />
 
-            {/* Label Type / RAM Separation */}
-            <div className="space-y-2">
-              <div className="text-xs font-bold tracking-wide text-gray-800 uppercase">
-                Label Type
-              </div>
-              <div className="flex flex-col gap-1.5">
-                {[
-                  { id: 'all', label: 'All Labels' },
-                  { id: 'exclude', label: 'Standard (Excl. RAM)' },
-                  { id: 'only', label: 'RAM Labels Only' },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => {
-                      setRamMode(tab.id);
-                      setSelectedIds([]);
-                    }}
-                    className={`rounded-xl px-3 py-2 text-left text-xs font-semibold transition duration-150 ${
-                      ramMode === tab.id
-                        ? 'bg-pink-500 text-white shadow-sm'
-                        : 'bg-white/70 text-gray-700 hover:bg-pink-50 hover:text-pink-700'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="border-t border-pink-100" />
-
             {/* Filters */}
             <div className="space-y-2.5">
               <div className="text-xs font-bold tracking-wide text-gray-800 uppercase">

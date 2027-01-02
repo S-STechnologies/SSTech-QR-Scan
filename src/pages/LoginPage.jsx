@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Lock, QrCode } from 'lucide-react';
+import { Eye, EyeOff, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import companyLogo from '../assets/company-logo.png';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -36,10 +37,8 @@ export default function LoginPage() {
   return (
     <div className="mx-auto flex min-h-[75vh] max-w-md flex-col justify-center">
       <div className="mb-8 text-center">
-        <div className="mx-auto mb-3.5 flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-pink-400 to-pink-600 text-white shadow-[0_8px_24px_rgba(236,72,153,0.32)]">
-          <QrCode className="h-7 w-7" />
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900">SSTECHNOLOGIES</h1>
+        <img src={companyLogo} alt="S S Technologies" className="mx-auto mb-3.5 h-[74px] max-w-[253px] object-contain" />
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900">S S TECHNOLOGIES</h1>
         <p className="mt-1 text-sm text-gray-500">Inventory &amp; QR Code Management</p>
       </div>
 
@@ -96,10 +95,6 @@ export default function LoginPage() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-        <p className="mt-5 text-center text-[11px] text-gray-500">
-          Login: <span className="font-mono font-semibold text-pink-600">SSTech</span> /{' '}
-          <span className="font-mono font-semibold text-pink-600">SSTECH</span>
-        </p>
       </div>
     </div>
   );

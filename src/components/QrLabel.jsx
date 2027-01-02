@@ -93,9 +93,9 @@ export async function exportLabelsPdf(
     if (isRam) {
       // Compact RAM Barcode Label
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(6.5);
+      doc.setFontSize(7.4);
       doc.setTextColor(0, 0, 0);
-      doc.text('SSTECHNOLOGIES', x + cellWidth / 2, y + 4.4, { align: 'center' });
+      doc.text('S S TECHNOLOGIES', x + cellWidth / 2, y + 4.4, { align: 'center' });
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(5.8);
@@ -112,9 +112,9 @@ export async function exportLabelsPdf(
       // 2. CODE128 Barcode
       // 3. Item ID + Product Name
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(6.8);
+      doc.setFontSize(7.6);
       doc.setTextColor(0, 0, 0);
-      doc.text('SSTECHNOLOGIES', x + cellWidth / 2, y + 4.8, { align: 'center' });
+      doc.text('S S TECHNOLOGIES', x + cellWidth / 2, y + 4.8, { align: 'center' });
 
       doc.setDrawColor(229, 231, 235);
       doc.setLineWidth(0.15);

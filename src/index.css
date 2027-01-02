@@ -1,37 +1,100 @@
 @import "tailwindcss";
 
+:root { --ease-apple: cubic-bezier(0.22, 1, 0.36, 1); }
+html { scroll-behavior: smooth; }
+
+@keyframes glassPageIn {
+  from { opacity: 0; transform: translateY(10px) scale(.992); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes glassBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes glassModalIn {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.glass-page-in { animation: glassPageIn .42s var(--ease-apple) both; }
+.glass-backdrop-in { animation: glassBackdropIn .22s ease both; }
+.glass-modal-in { animation: glassModalIn .32s var(--ease-apple) both; }
+
 @layer base {
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
-    background:
-      radial-gradient(circle at 10% 10%, rgba(251, 207, 232, 0.55) 0%, transparent 45%),
-      radial-gradient(circle at 90% 15%, rgba(249, 168, 212, 0.35) 0%, transparent 40%),
-      radial-gradient(circle at 50% 90%, rgba(252, 231, 243, 0.7) 0%, transparent 55%),
-      #fdf6f9;
+    background-color: #b4cde0;
+    background-image:
+      radial-gradient(ellipse 34% 27% at 10% 46%, rgba(255,255,255,.42), rgba(124,178,222,.22) 55%, transparent 100%),
+      radial-gradient(ellipse 32% 25% at 94% 56%, rgba(92,162,218,.24), transparent 100%),
+      radial-gradient(circle at 92% 8%, rgba(76,138,198,.36), transparent 33%),
+      radial-gradient(circle at 7% 94%, rgba(28,82,138,.34), transparent 34%),
+      repeating-radial-gradient(ellipse at 50% 50%, transparent 0 78px, rgba(255,255,255,.15) 79px 80px, transparent 81px 125px),
+      linear-gradient(140deg, #cfe1ef 0%, #b1cbe0 48%, #9cb9d1 100%);
     background-attachment: fixed;
-    color: #1f2937;
+    color: #001b3d;
     -webkit-font-smoothing: antialiased;
   }
 }
 
 .sst-input {
-  @apply w-full rounded-2xl border border-pink-200/80 bg-white/75 px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 shadow-[0_1px_2px_rgba(236,72,153,0.04)] backdrop-blur-md transition duration-200 focus:border-pink-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-pink-200/45;
+  @apply w-full rounded-xl border px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-500 shadow-sm backdrop-blur-md transition duration-200 focus:outline-none;
+  background: rgba(255,255,255,.68);
+  border-color: rgba(0,27,61,.14);
+  transition-timing-function: cubic-bezier(.22,1,.36,1);
 }
-
-.sst-label {
-  @apply mb-1.5 block text-xs font-semibold tracking-wide text-gray-700;
-}
-
+.sst-input:hover { background: rgba(255,255,255,.82); }
+.sst-input:focus { background: rgba(255,255,255,.94); border-color: #004396; box-shadow: 0 0 0 4px rgba(0,27,61,.12); }
+.sst-input:disabled { opacity: .6; }
+.sst-input::placeholder { color: #465d75; }
 .sst-card {
-  @apply rounded-3xl border border-white/80 bg-white/65 shadow-[0_8px_32px_rgba(219,39,119,0.06)] backdrop-blur-xl transition-all duration-200;
+  transition: transform .28s var(--ease-apple), box-shadow .28s var(--ease-apple), background .28s var(--ease-apple);
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 22px;
+  background: rgba(255,255,255,.56);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.88), inset 0 -1px 0 rgba(0,27,61,.04), 0 0 0 1px rgba(0,27,61,.09), 0 16px 40px rgba(0,27,61,.09);
+  backdrop-filter: blur(22px) saturate(180%);
 }
-
+.sst-card:hover { background: rgba(255,255,255,.74); transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.88), 0 22px 46px rgba(0,27,61,.13); }
+.sst-card:active { transform: translateY(-1px) scale(.99); }
+.topbar { transition: box-shadow .28s var(--ease-apple), background .28s var(--ease-apple); }
+.nav-link { transition: background .22s var(--ease-apple), color .22s var(--ease-apple), transform .2s var(--ease-apple), box-shadow .22s var(--ease-apple); }
+.nav-link:hover { background: rgba(255,255,255,.55); transform: translateY(-1px); }
+.nav-link[aria-current="page"] { background: rgba(255,255,255,.88); color: #001b3d; box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(0,27,61,.10); }
 .sst-btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-pink-500 to-pink-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(236,72,153,0.28)] transition duration-200 hover:from-pink-600 hover:to-pink-700 hover:shadow-[0_6px_18px_rgba(236,72,153,0.35)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-3 rounded-xl px-5 py-2.5 text-sm font-semibold text-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  min-height: clamp(42px, 2.8vw, 48px);
+  border: 1px solid rgba(255,255,255,.22);
+  background: linear-gradient(135deg, rgba(0,27,61,.96), rgba(2,50,102,.92));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 10px 24px rgba(0,27,61,.22);
+  transition: transform .2s var(--ease-apple), box-shadow .2s var(--ease-apple), background .2s var(--ease-apple), opacity .2s ease;
 }
-
+.sst-btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #012b5e, #054488); transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.30), 0 14px 28px rgba(0,27,61,.28); }
 .sst-btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-pink-200/80 bg-white/75 px-4 py-2.5 text-sm font-medium text-gray-700 shadow-xs backdrop-blur-md transition duration-200 hover:border-pink-300 hover:bg-white hover:text-gray-900 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium shadow-xs backdrop-blur-md transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  color: #354c66;
+  border: 1px solid rgba(0,27,61,.13);
+  background: rgba(255,255,255,.68);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.90), 0 4px 12px rgba(0,27,61,.06);
+  transition: transform .2s var(--ease-apple), box-shadow .2s var(--ease-apple), background .2s var(--ease-apple), opacity .2s ease;
+}
+.sst-btn-secondary:hover:not(:disabled) { background: rgba(255,255,255,.92); color: #001b3d; transform: translateY(-1px); box-shadow: inset 0 1px 0 #fff, 0 7px 16px rgba(0,27,61,.1); }
+
+/* Map the app's existing pink brand utilities to the requested navy and ice-blue palette. */
+[class*="pink-"] { --tw-ring-color: rgba(0,27,61,.16); }
+[class*="text-pink-"] { color: #004396 !important; }
+[class*="bg-pink-"] { background-color: rgba(0,27,61,.08) !important; }
+[class*="border-pink-"] { border-color: rgba(0,27,61,.16) !important; }
+[class*="from-pink-"] { --tw-gradient-from: #001b3d var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(0 27 61 / 0) var(--tw-gradient-to-position) !important; }
+[class*="to-pink-"] { --tw-gradient-to: #023266 var(--tw-gradient-to-position) !important; }
+[class*="hover\\:bg-pink-"]:hover { background-color: rgba(0,27,61,.1) !important; }
+[class*="hover\\:text-pink-"]:hover { color: #001b3d !important; }
+[class*="ring-pink-"] { --tw-ring-color: rgba(0,27,61,.18) !important; }
+
+.sst-label { color: #354c66; }
+tr { transition: background .18s var(--ease-apple); }
+tbody tr:hover { background: rgba(255,255,255,.44); }
+::selection { background: rgba(0,113,255,.2); }
+button, a, input, select, textarea { transition-timing-function: cubic-bezier(.22,1,.36,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
 .sst-btn-danger {
