@@ -16,11 +16,15 @@ export function generateBarcodeDataUrl(code, height = 56) {
   return canvas.toDataURL('image/png');
 }
 
-export async function downloadQrPng(_scanUrl, assetId) {
-  const dataUrl = generateBarcodeDataUrl(assetId, 80);
+function getProductName(item) {
+  return String(item?.product_name || `${item?.brand_name || ''} ${item?.model_name || ''}`).trim();
+}
+
+export async function downloadQrPng(_scanUrl, item) {
+  const dataUrl = generateBarcodeDataUrl(getProductName(item), 80);
   const a = document.createElement('a');
   a.href = dataUrl;
-  a.download = `${assetId}-BARCODE.png`;
+  a.download = `${item.asset_id}-BARCODE.png`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -88,7 +92,7 @@ export async function exportLabelsPdf(
     doc.rect(x, y, cellWidth, isRam ? currentHeight : rowHeight);
     doc.setLineDashPattern([], 0);
 
-    const bcUrl = generateBarcodeDataUrl(item.asset_id, isRam ? 48 : 60);
+    const bcUrl = generateBarcodeDataUrl(getProductName(item), isRam ? 48 : 60);
 
     if (isRam) {
       // Compact RAM Barcode Label
@@ -151,16 +155,16 @@ export function RamBarcodeLabel({ item, compact = false }) {
   const [barcodeUrl, setBarcodeUrl] = useState('');
 
   useEffect(() => {
-    if (!item?.asset_id) {
+    if (!item?.asset_id || !getProductName(item)) {
       setBarcodeUrl('');
       return;
     }
     try {
-      setBarcodeUrl(generateBarcodeDataUrl(item.asset_id, 52));
+      setBarcodeUrl(generateBarcodeDataUrl(getProductName(item), 52));
     } catch {
       setBarcodeUrl('');
     }
-  }, [item?.asset_id]);
+  }, [item?.asset_id, item?.product_name, item?.brand_name, item?.model_name]);
 
   return (
     <div
@@ -206,12 +210,12 @@ export function QrLabel({ item, size = 'md' }) {
   const [barcodeUrl, setBarcodeUrl] = useState('');
 
   useEffect(() => {
-    if (!item || item.category === 'RAM' || !item?.asset_id) {
+    if (!item || item.category === 'RAM' || !item?.asset_id || !getProductName(item)) {
       setBarcodeUrl('');
       return;
     }
     try {
-      setBarcodeUrl(generateBarcodeDataUrl(item.asset_id, 64));
+      setBarcodeUrl(generateBarcodeDataUrl(getProductName(item), 64));
     } catch {
       setBarcodeUrl('');
     }

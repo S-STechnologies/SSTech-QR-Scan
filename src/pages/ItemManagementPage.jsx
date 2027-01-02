@@ -580,7 +580,7 @@ export default function ItemManagementPage() {
             <div className="no-print mt-4 flex justify-center gap-2">
               {qrModalItem.category !== 'RAM' && (
                 <button
-                  onClick={() => downloadQrPng(qrModalItem.scan_url, qrModalItem.asset_id)}
+                  onClick={() => downloadQrPng(qrModalItem.scan_url, qrModalItem)}
                   className="sst-btn-secondary text-xs"
                 >
                   <Download className="h-3.5 w-3.5" /> Download PNG
@@ -673,7 +673,7 @@ export default function ItemManagementPage() {
                   <div className="grid grid-cols-2 gap-2">
                     {viewItem.category !== 'RAM' && (
                       <button
-                        onClick={() => downloadQrPng(viewItem.scan_url, viewItem.asset_id)}
+                        onClick={() => downloadQrPng(viewItem.scan_url, viewItem)}
                         className="sst-btn-secondary !px-2.5 !py-2 text-xs"
                       >
                         <Download className="h-3.5 w-3.5" /> PNG
